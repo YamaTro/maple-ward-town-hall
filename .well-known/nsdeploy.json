@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "maple_town_hall",
+      "front_man": "town_hall",
+      "aliases": [
+        "maple_town_hall",
+        "town_hall"
+      ],
+      "url": "maple_town_hall"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

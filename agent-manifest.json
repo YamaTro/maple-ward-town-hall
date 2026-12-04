@@ -1,0 +1,90 @@
+{
+  "brand": "Maple Ward Town Hall",
+  "networks": [
+    {
+      "name": "maple_town_hall",
+      "front_man": "town_hall",
+      "hocon": "./maple_town_hall.network.json",
+      "description": "Plan civic visits after moving to Maple Ward.",
+      "tags": [
+        "civic-services",
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "I'm an 18-year-old student who just moved to Maple Ward. I need to register my address, dispose of an old desk, get a library card, and apply for a student bus pass — can I do all of this tomorrow morning?",
+        "When can I put out a mattress in North Maple Ward?",
+        "What do I need to register my new address tomorrow?",
+        "Can you pay for my waste sticker?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://maple-ward-library.netlify.app",
+    "https://maple-ward-transit.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls to the listed partner origins require visitor consent across origins."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "maple_town_hall",
+    "front_man": "town_hall",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#194b3b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "maple_town_hall",
+        "front_man": "town_hall",
+        "aliases": [
+          "maple_town_hall",
+          "town_hall"
+        ],
+        "url": "maple_town_hall"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "residency_office",
+      "waste_sticker"
+    ]
+  },
+  "partner_networks": [
+    {
+      "name": "Public Library",
+      "url": "https://maple-ward-library.netlify.app/maple_public_library"
+    },
+    {
+      "name": "Local Transit",
+      "url": "https://maple-ward-transit.vercel.app/maple_local_transit"
+    }
+  ]
+}
